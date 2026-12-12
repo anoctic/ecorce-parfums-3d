@@ -35,9 +35,9 @@ function HomeCarouselBottles() {
     if (viewMode !== "home") return;
 
     const t = clock.getElapsedTime();
-    const isMobile = viewport.width < 6;
-    const spacing = isMobile ? 2.4 : 3.05;
-    const rise = isMobile ? 0.55 : 0.72;
+    const isMobile = viewport.width < 5.2;
+    const spacing = isMobile ? 2.05 : 3.05;
+    const rise = isMobile ? 0.36 : 0.72;
 
     FRAGRANCES.forEach((_, i) => {
       const grp = groupRefs.current[i];
@@ -46,11 +46,11 @@ function HomeCarouselBottles() {
       const d = i - activeIndex;
       // Diagonal arc: bottom-left -> top-right (PSEUDOCODE.md §3)
       const x = d * spacing;
-      const y = d * rise - Math.pow(d * 0.32, 2) * 0.25 + 0.15;
+      const y = d * rise - Math.pow(d * 0.32, 2) * 0.25 + (isMobile ? -0.05 : 0.15);
       const z = -Math.abs(d) * 1.1;
 
       const targetScale =
-        Math.max(0.42, 1.0 - Math.abs(d) * 0.16) * (isMobile ? 0.85 : 1.05);
+        Math.max(0.42, 1.0 - Math.abs(d) * 0.16) * (isMobile ? 0.68 : 1.05);
 
       grp.position.x = THREE.MathUtils.lerp(grp.position.x, x, 0.14);
       grp.position.y = THREE.MathUtils.lerp(
@@ -197,7 +197,7 @@ export function UnifiedCanvas() {
     <div className="fixed inset-0 z-30 pointer-events-none">
       <Canvas
         shadows
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
         camera={{ position: [0, 0, 7.2], fov: 36 }}
         gl={{
           antialias: true,

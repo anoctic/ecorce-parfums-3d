@@ -33,6 +33,14 @@ export function ProductExperience() {
   const [activeMovement, setActiveMovement] = useState<"TOP" | "HEART" | "BASE">("HEART");
   const [photoFilter, setPhotoFilter] = useState<CampaignCategory>("ALL");
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   // Draggable arcs state
   const [extraitOffset, setExtraitOffset] = useState(0);
@@ -175,7 +183,7 @@ export function ProductExperience() {
       {/* ============================================================
           SECTION 1: PRODUCT HERO (Screenshot 02)
       ============================================================ */}
-      <section className="relative min-h-screen w-full overflow-hidden flex flex-col justify-between px-6 md:px-12 pt-28 pb-8 bg-gradient-to-br from-[#eadbc9] via-[#f5ece1] to-[#e4d3be]">
+      <section className="relative min-h-[100dvh] w-full overflow-hidden flex flex-col justify-between px-5 sm:px-6 md:px-12 pt-24 md:pt-28 pb-6 md:pb-8 bg-gradient-to-br from-[#eadbc9] via-[#f5ece1] to-[#e4d3be]">
         {/* Swaying Leaf Shadows */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-25">
           <svg
@@ -224,9 +232,9 @@ export function ProductExperience() {
         </div>
 
         {/* Main Hero Grid */}
-        <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 my-auto">
-          {/* Left Editorial Title Lockup */}
-          <div className="lg:col-span-5 space-y-5">
+        <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8 my-auto">
+          {/* Left Editorial Title Lockup (below bottle on mobile) */}
+          <div className="order-2 lg:order-1 lg:col-span-5 space-y-4 md:space-y-5">
             <button
               onClick={() => {
                 window.scrollTo({ top: 0, behavior: "instant" });
@@ -239,15 +247,15 @@ export function ProductExperience() {
             </button>
 
             <div className="relative">
-              <div className="flex items-start gap-3">
-                <h1 className="font-condensed text-7xl sm:text-8xl md:text-[7.5rem] leading-[0.82] tracking-tight text-[#6e1a1e] uppercase">
+              <div className="flex items-start gap-2 sm:gap-3">
+                <h1 className="font-condensed text-5xl sm:text-7xl md:text-[7.5rem] leading-[0.82] tracking-tight text-[#6e1a1e] uppercase">
                   {fragrance.nameLine1}
                 </h1>
-                <span className="text-xs font-mono text-[#2b1416]/70 pt-2">
+                <span className="text-[11px] sm:text-xs font-mono text-[#2b1416]/70 pt-1 sm:pt-2">
                   N°{fragrance.number}
                 </span>
               </div>
-              <p className="font-serif-display italic font-bold text-6xl sm:text-7xl md:text-[6.2rem] leading-[0.88] text-[#b3261e] -mt-2">
+              <p className="font-serif-display italic font-bold text-4xl sm:text-6xl md:text-[6.2rem] leading-[0.88] text-[#b3261e] -mt-1 sm:-mt-2">
                 {fragrance.nameLine2}
               </p>
             </div>
@@ -316,17 +324,17 @@ export function ProductExperience() {
             </div>
           </div>
 
-          {/* Center Bottle Placeholder (3D bottle + travertine plinth docks here!) */}
-          <div className="lg:col-span-4 flex items-center justify-center">
+          {/* Center Bottle Placeholder (on top on mobile) */}
+          <div className="order-1 lg:order-2 lg:col-span-4 flex items-center justify-center">
             <BottlePlaceholderBox
               id="hero-bottle"
               pose="hero"
-              scaleMultiplier={1.15}
-              className="w-64 h-80 md:w-80 md:h-96"
+              scaleMultiplier={isMobile ? 0.92 : 1.15}
+              className="w-48 h-60 sm:w-64 sm:h-80 md:w-80 md:h-96"
             />
           </div>
 
-          <div className="lg:col-span-3" />
+          <div className="hidden lg:block lg:order-3 lg:col-span-3" />
         </div>
 
         {/* Bottom Metadata Bar */}
@@ -341,20 +349,20 @@ export function ProductExperience() {
       ============================================================ */}
       <section
         ref={storyRef}
-        className="relative py-28 md:py-36 px-6 md:px-12 overflow-hidden border-t border-[#2b1416]/10"
+        className="relative py-20 md:py-36 px-5 sm:px-6 md:px-12 overflow-hidden border-t border-[#2b1416]/10"
       >
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
-          <div className="lg:col-span-6 space-y-6">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
+          <div className="order-2 lg:order-1 lg:col-span-6 space-y-4 md:space-y-6">
             <span className="text-[10px] tracking-[0.28em] uppercase text-[#6e1a1e] font-semibold">
               THE STORY · N°{fragrance.number}
             </span>
-            <p className="font-serif-display text-3xl md:text-4xl leading-snug text-[#2b1416]">
+            <p className="font-serif-display text-2xl sm:text-3xl md:text-4xl leading-snug text-[#2b1416]">
               {(lang === "fr" ? fragrance.storyFr : fragrance.story)
                 .split(" ")
                 .map((word, idx) => (
                   <span
                     key={idx}
-                    className="story-word inline-block mr-2.5"
+                    className="story-word inline-block mr-2"
                   >
                     {word}
                   </span>
@@ -362,12 +370,12 @@ export function ProductExperience() {
             </p>
           </div>
 
-          <div className="lg:col-span-6 flex justify-center">
+          <div className="order-1 lg:order-2 lg:col-span-6 flex justify-center">
             <BottlePlaceholderBox
               id="story-bottle"
               pose="story"
-              scaleMultiplier={1.1}
-              className="w-60 h-80"
+              scaleMultiplier={isMobile ? 0.9 : 1.1}
+              className="w-48 h-64 sm:w-60 sm:h-80"
             />
           </div>
         </div>
@@ -391,13 +399,13 @@ export function ProductExperience() {
       {/* ============================================================
           SECTION 3: OTHER EXTRAITS (Screenshot 03)
       ============================================================ */}
-      <section className="relative py-24 md:py-32 overflow-hidden">
-        <div className="px-6 md:px-12 flex flex-wrap items-end justify-between gap-4 mb-12">
-          <div className="flex items-baseline gap-4">
-            <h2 className="font-condensed text-6xl md:text-8xl leading-none text-[#6e1a1e] uppercase">
+      <section className="relative py-16 md:py-32 overflow-hidden">
+        <div className="px-5 sm:px-6 md:px-12 flex flex-wrap items-end justify-between gap-4 mb-8 md:mb-12">
+          <div className="flex items-baseline gap-3 sm:gap-4">
+            <h2 className="font-condensed text-4xl sm:text-6xl md:text-8xl leading-none text-[#6e1a1e] uppercase">
               {t.otherExtraits1}
             </h2>
-            <span className="font-serif-display italic font-bold text-6xl md:text-8xl leading-none text-[#b3261e]">
+            <span className="font-serif-display italic font-bold text-4xl sm:text-6xl md:text-8xl leading-none text-[#b3261e]">
               {t.otherExtraits2}
             </span>
           </div>
@@ -437,13 +445,13 @@ export function ProductExperience() {
           onPointerLeave={() => {
             extraitDrag.current.active = false;
           }}
-          className="relative h-[420px] flex items-center justify-center cursor-grab active:cursor-grabbing select-none overflow-hidden"
+          className="relative h-[360px] sm:h-[420px] flex items-center justify-center cursor-grab active:cursor-grabbing select-none touch-pan-y overflow-hidden"
         >
           {arcSlots.map((slot, i) => {
             const centerIndex = 4;
             const d = i - centerIndex + extraitOffset;
-            const x = d * 245;
-            const y = Math.pow(d, 2) * 10;
+            const x = d * (isMobile ? 190 : 245);
+            const y = Math.pow(d, 2) * (isMobile ? 7 : 10);
             const rotY = -d * 9;
             const scale = Math.max(0.72, 1 - Math.abs(d) * 0.06);
 
@@ -454,7 +462,7 @@ export function ProductExperience() {
                   style={{
                     transform: `translate3d(${x}px, ${y}px, 0) perspective(1000px) rotateY(${rotY}deg) scale(${scale})`,
                   }}
-                  className="absolute w-52 h-72 rounded-sm border border-dashed border-[#2b1416]/40 bg-[#f6f0ea]/60 p-4 flex flex-col justify-between transition-transform duration-150"
+                  className="absolute w-44 h-64 sm:w-52 sm:h-72 rounded-sm border border-dashed border-[#2b1416]/40 bg-[#f6f0ea]/60 p-3 sm:p-4 flex flex-col justify-between transition-transform duration-150"
                 >
                   <div className="flex items-center justify-between text-[10px] font-mono text-[#2b1416]/70">
                     <span>N° {fragrance.number}</span>
@@ -496,7 +504,7 @@ export function ProductExperience() {
                 style={{
                   transform: `translate3d(${x}px, ${y}px, 0) perspective(1000px) rotateY(${rotY}deg) scale(${scale})`,
                 }}
-                className="absolute w-56 h-80 rounded-sm bg-[#e7d6c6] border border-[#2b1416]/10 p-4 flex flex-col justify-between shadow-md hover:shadow-xl transition-all duration-150 cursor-pointer"
+                className="absolute w-48 h-72 sm:w-56 sm:h-80 rounded-sm bg-[#e7d6c6] border border-[#2b1416]/10 p-3 sm:p-4 flex flex-col justify-between shadow-md hover:shadow-xl transition-all duration-150 cursor-pointer"
               >
                 <div className="flex items-center justify-between text-[10px] font-mono text-[#2b1416]/75">
                   <span>N° {slot.number}</span>
@@ -580,9 +588,9 @@ export function ProductExperience() {
       ============================================================ */}
       <section
         ref={tunnelRef}
-        className="relative h-[165vh] w-full overflow-hidden"
+        className="relative h-[140vh] md:h-[165vh] w-full overflow-hidden"
       >
-        <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
+        <div className="sticky top-0 h-[100dvh] w-full flex items-center justify-center overflow-hidden">
           {/* Concentric rings */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             {[220, 380, 560, 760, 980].map((sizePx) => (
@@ -599,10 +607,10 @@ export function ProductExperience() {
             {tunnelWords.map((word, idx) => {
               const angle = (idx / tunnelWords.length) * Math.PI * 2;
               const phase = ((tunnelProgress / 100 + idx * 0.14) % 1);
-              const radius = 90 + phase * 420;
-              const x = Math.cos(angle) * radius * 1.35;
-              const y = Math.sin(angle) * radius * 0.72;
-              const scale = 0.55 + phase * 1.35;
+              const radius = (isMobile ? 55 : 90) + phase * (isMobile ? 185 : 420);
+              const x = Math.cos(angle) * radius * (isMobile ? 0.95 : 1.35);
+              const y = Math.sin(angle) * radius * (isMobile ? 0.85 : 0.72);
+              const scale = (isMobile ? 0.45 : 0.55) + phase * (isMobile ? 0.75 : 1.35);
               const opacity = phase < 0.15 ? phase * 6 : phase > 0.85 ? (1 - phase) * 6 : 1;
 
               return (
@@ -612,7 +620,7 @@ export function ProductExperience() {
                     transform: `translate3d(${x}px, ${y}px, 0) scale(${scale})`,
                     opacity,
                   }}
-                  className="absolute font-condensed italic text-4xl md:text-6xl text-[#6e1a1e] tracking-tight"
+                  className="absolute font-condensed italic text-3xl sm:text-4xl md:text-6xl text-[#6e1a1e] tracking-tight"
                 >
                   {word}
                 </span>
@@ -672,30 +680,30 @@ export function ProductExperience() {
       {/* ============================================================
           SECTION 5: THE COMPOSITION (Screenshot 05)
       ============================================================ */}
-      <section className="relative min-h-screen py-24 px-6 md:px-12 flex flex-col justify-between overflow-hidden">
+      <section className="relative min-h-screen py-16 md:py-24 px-5 sm:px-6 md:px-12 flex flex-col justify-between overflow-hidden">
         {/* Header */}
         <div className="max-w-xl">
           <p className="text-[10px] tracking-[0.28em] uppercase text-[#6e1a1e] font-semibold mb-2">
             {t.theComposition}
           </p>
-          <h2 className="font-condensed text-5xl md:text-6xl leading-[0.88] text-[#2b1416] uppercase">
+          <h2 className="font-condensed text-4xl sm:text-5xl md:text-6xl leading-[0.88] text-[#2b1416] uppercase">
             {t.threeMovements1}
           </h2>
-          <p className="font-serif-display italic font-bold text-4xl md:text-5xl text-[#b3261e]">
+          <p className="font-serif-display italic font-bold text-3xl sm:text-4xl md:text-5xl text-[#b3261e]">
             {t.threeMovements2}
           </p>
         </div>
 
         {/* Center Orbit + Notes */}
-        <div className="relative my-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
+        <div className="relative my-8 md:my-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
           {/* Left: Top Notes */}
-          <div className="lg:col-span-3 space-y-3">
+          <div className="order-2 lg:order-1 lg:col-span-3 space-y-3">
             <div className="flex items-center gap-2 text-[10px] tracking-[0.24em] uppercase text-[#6e1a1e] font-semibold">
               <span className="font-serif-display">I</span>
               <span>{t.topNotes}</span>
             </div>
             <div className="h-[1px] bg-[#2b1416]/20" />
-            <div className="font-serif-display italic text-3xl leading-snug space-y-0.5">
+            <div className="font-serif-display italic text-2xl sm:text-3xl leading-snug space-y-0.5">
               {fragrance.topNotes.map((n) => (
                 <p key={n}>{n}</p>
               ))}
@@ -716,10 +724,10 @@ export function ProductExperience() {
           </div>
 
           {/* Center: Bottle + Rotating Circular Note Ring */}
-          <div className="lg:col-span-6 relative flex items-center justify-center py-8">
+          <div className="order-1 lg:order-2 lg:col-span-6 relative flex items-center justify-center py-4 md:py-8">
             <svg
               viewBox="0 0 500 500"
-              className="w-[340px] h-[340px] md:w-[460px] md:h-[460px] animate-slow-spin pointer-events-none"
+              className="w-[270px] h-[270px] sm:w-[360px] sm:h-[360px] md:w-[460px] md:h-[460px] animate-slow-spin pointer-events-none"
             >
               <defs>
                 <path
@@ -751,20 +759,20 @@ export function ProductExperience() {
             <BottlePlaceholderBox
               id="composition-bottle"
               pose="composition"
-              scaleMultiplier={1.15}
-              className="absolute w-52 h-72"
+              scaleMultiplier={isMobile ? 0.92 : 1.15}
+              className="absolute w-40 h-56 sm:w-52 sm:h-72"
             />
           </div>
 
           {/* Right: Heart & Base Notes */}
-          <div className="lg:col-span-3 space-y-10 text-right">
+          <div className="order-3 lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-6 lg:space-y-10 text-left lg:text-right">
             <div className="space-y-2">
-              <div className="flex items-center justify-end gap-2 text-[10px] tracking-[0.24em] uppercase text-[#6e1a1e] font-semibold">
+              <div className="flex items-center lg:justify-end gap-2 text-[10px] tracking-[0.24em] uppercase text-[#6e1a1e] font-semibold">
                 <span className="font-serif-display">II</span>
                 <span>{t.heartNotes}</span>
               </div>
               <div className="h-[1px] bg-[#2b1416]/20" />
-              <div className="font-serif-display italic text-3xl leading-snug">
+              <div className="font-serif-display italic text-2xl sm:text-3xl leading-snug">
                 {fragrance.heartNotes.map((n) => (
                   <p key={n}>{n}</p>
                 ))}
@@ -773,12 +781,12 @@ export function ProductExperience() {
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center justify-end gap-2 text-[10px] tracking-[0.24em] uppercase text-[#6e1a1e] font-semibold">
+              <div className="flex items-center lg:justify-end gap-2 text-[10px] tracking-[0.24em] uppercase text-[#6e1a1e] font-semibold">
                 <span className="font-serif-display">III</span>
                 <span>{t.baseNotes}</span>
               </div>
               <div className="h-[1px] bg-[#2b1416]/20" />
-              <div className="font-serif-display italic text-3xl leading-snug">
+              <div className="font-serif-display italic text-2xl sm:text-3xl leading-snug">
                 {fragrance.baseNotes.map((n) => (
                   <p key={n}>{n}</p>
                 ))}
@@ -825,13 +833,13 @@ export function ProductExperience() {
       {/* ============================================================
           SECTION 6: WORN & WANTED (Screenshot 06)
       ============================================================ */}
-      <section className="relative py-24 overflow-hidden border-t border-[#2b1416]/10">
-        <div className="px-6 md:px-12 flex flex-wrap items-end justify-between gap-6 mb-12">
-          <div className="flex items-baseline gap-4">
-            <h2 className="font-condensed text-6xl md:text-8xl leading-none text-[#2b1416] uppercase">
+      <section className="relative py-16 md:py-24 overflow-hidden border-t border-[#2b1416]/10">
+        <div className="px-5 sm:px-6 md:px-12 flex flex-wrap items-end justify-between gap-4 md:gap-6 mb-8 md:mb-12">
+          <div className="flex items-baseline gap-3 sm:gap-4">
+            <h2 className="font-condensed text-4xl sm:text-6xl md:text-8xl leading-none text-[#2b1416] uppercase">
               {t.wornAndWanted1}
             </h2>
-            <span className="font-serif-display italic font-bold text-6xl md:text-8xl leading-none text-[#b3261e]">
+            <span className="font-serif-display italic font-bold text-4xl sm:text-6xl md:text-8xl leading-none text-[#b3261e]">
               &amp; {t.wornAndWanted2}
             </span>
           </div>
@@ -883,13 +891,13 @@ export function ProductExperience() {
           onPointerLeave={() => {
             photoDrag.current.active = false;
           }}
-          className="relative h-[420px] flex items-center justify-center cursor-grab active:cursor-grabbing select-none overflow-hidden"
+          className="relative h-[360px] sm:h-[420px] flex items-center justify-center cursor-grab active:cursor-grabbing select-none touch-pan-y overflow-hidden"
         >
           {filteredPhotos.map((photo, idx) => {
             const center = (filteredPhotos.length - 1) / 2;
             const d = idx - center + photoOffset;
-            const x = d * 240;
-            const y = Math.pow(d, 2) * 8;
+            const x = d * (isMobile ? 190 : 240);
+            const y = Math.pow(d, 2) * (isMobile ? 6 : 8);
             const rotY = -d * 10;
             const scale = Math.max(0.76, 1 - Math.abs(d) * 0.05);
 
@@ -899,7 +907,7 @@ export function ProductExperience() {
                 style={{
                   transform: `translate3d(${x}px, ${y}px, 0) perspective(1000px) rotateY(${rotY}deg) scale(${scale})`,
                 }}
-                className="absolute w-56 h-80 rounded-sm overflow-hidden shadow-xl transition-transform duration-150 group"
+                className="absolute w-48 h-68 sm:w-56 sm:h-80 rounded-sm overflow-hidden shadow-xl transition-transform duration-150 group"
               >
                 <img
                   src={photo.imageUrl}

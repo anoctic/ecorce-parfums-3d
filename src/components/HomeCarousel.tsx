@@ -114,7 +114,9 @@ export function HomeCarousel() {
         };
       }}
       onPointerMove={(e) => {
-        setCursorPos({ x: e.clientX, y: e.clientY, show: true });
+        if (e.pointerType === "mouse") {
+          setCursorPos({ x: e.clientX, y: e.clientY, show: true });
+        }
         if (!dragRef.current.active) return;
         const dx = e.clientX - dragRef.current.startX;
         dragRef.current.moved = Math.abs(dx);
@@ -122,7 +124,7 @@ export function HomeCarousel() {
           0,
           Math.min(
             FRAGRANCES.length - 1,
-            dragRef.current.startIndex - dx * 0.0045
+            dragRef.current.startIndex - dx * 0.0055
           )
         );
         targetRef.current = next;
@@ -140,13 +142,13 @@ export function HomeCarousel() {
           goTo(Math.round(targetRef.current));
         }
       }}
-      className="relative w-screen h-screen overflow-hidden paper-grain select-none transition-colors duration-700"
+      className="relative w-screen h-[100dvh] overflow-hidden paper-grain select-none touch-none transition-colors duration-700"
       style={{ backgroundColor: activeFragrance.moodBg }}
     >
-      {/* Floating [View] cursor pill */}
+      {/* Floating [View] cursor pill (desktop mouse only) */}
       {cursorPos.show && (
         <div
-          className="fixed z-40 pointer-events-none px-3.5 py-1 rounded-full bg-[#2b1416] text-[#eee4da] text-[10px] tracking-[0.2em] uppercase shadow-md transition-opacity"
+          className="hidden md:block fixed z-40 pointer-events-none px-3.5 py-1 rounded-full bg-[#2b1416] text-[#eee4da] text-[10px] tracking-[0.2em] uppercase shadow-md transition-opacity"
           style={{
             left: cursorPos.x + 16,
             top: cursorPos.y - 12,
@@ -157,11 +159,11 @@ export function HomeCarousel() {
       )}
 
       {/* Left editorial copy + 10 progress dashes */}
-      <div className="absolute top-28 left-6 md:left-10 z-20 max-w-xs">
-        <p className="text-[10px] tracking-[0.24em] uppercase text-[#6e1a1e] font-semibold mb-2">
+      <div className="absolute top-20 sm:top-28 left-4 sm:left-6 md:left-10 z-20 max-w-[240px] sm:max-w-xs">
+        <p className="text-[9px] sm:text-[10px] tracking-[0.24em] uppercase text-[#6e1a1e] font-semibold mb-1.5 sm:mb-2">
           {t.collection}
         </p>
-        <h2 className="font-serif-display text-lg md:text-xl leading-snug text-[#2b1416]">
+        <h2 className="font-serif-display text-base sm:text-lg md:text-xl leading-snug text-[#2b1416]">
           {t.heroLead1}
           <br />
           {t.heroLead2}{" "}
@@ -169,7 +171,7 @@ export function HomeCarousel() {
         </h2>
 
         {/* 10 Dashes */}
-        <div className="flex items-center gap-1.5 mt-4">
+        <div className="flex items-center gap-1 sm:gap-1.5 mt-3 sm:mt-4">
           {FRAGRANCES.map((f, idx) => (
             <button
               key={f.id}
@@ -197,7 +199,7 @@ export function HomeCarousel() {
       </div>
 
       {/* Giant Oxblood Star Seal at bottom center (matching screenshot 01) */}
-      <div className="absolute left-1/2 -translate-x-1/2 -bottom-[42vw] md:-bottom-[27vw] w-[115vw] md:w-[68vw] aspect-square z-10 pointer-events-none">
+      <div className="absolute left-1/2 -translate-x-1/2 -bottom-[42vw] sm:-bottom-[36vw] md:-bottom-[27vw] w-[138vw] sm:w-[112vw] md:w-[68vw] aspect-square z-10 pointer-events-none">
         <svg viewBox="0 0 1000 1000" className="w-full h-full drop-shadow-2xl">
           <defs>
             <path
@@ -288,14 +290,14 @@ export function HomeCarousel() {
       />
 
       {/* Bottom Center Seal Typography + Controls */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center text-center text-[#eee4da] w-full max-w-lg px-4">
-        <span className="text-[11px] tracking-[0.26em] text-[#c9a04e] mb-1">
+      <div className="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center text-center text-[#eee4da] w-full max-w-lg px-4">
+        <span className="text-[10px] sm:text-[11px] tracking-[0.26em] text-[#c9a04e] mb-1">
           N° {activeFragrance.number} / 10
         </span>
-        <h1 className="font-serif-display italic text-4xl md:text-5xl text-white drop-shadow-sm">
+        <h1 className="font-serif-display italic text-3xl sm:text-4xl md:text-5xl text-white drop-shadow-sm">
           {activeFragrance.name}
         </h1>
-        <p className="text-[10px] tracking-[0.26em] uppercase text-[#eee4da]/80 mt-1.5 mb-5">
+        <p className="text-[9px] sm:text-[10px] tracking-[0.24em] uppercase text-[#eee4da]/80 mt-1 sm:mt-1.5 mb-3.5 sm:mb-5">
           {lang === "fr" ? activeFragrance.familyFr : activeFragrance.family}
         </p>
 
