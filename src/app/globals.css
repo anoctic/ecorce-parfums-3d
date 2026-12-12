@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --color-cream: #eee4da;
+  --color-cream-light: #f6f0ea;
+  --color-ink: #2b1416;
+  --color-oxblood: #6e1a1e;
+  --color-accent: #b3261e;
+  --color-gold: #c9a04e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--color-cream-light);
+  color: var(--color-ink);
+  font-family: var(--font-manrope), sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.font-condensed {
+  font-family: var(--font-barlow-condensed), sans-serif;
+}
+
+.font-sans-ui {
+  font-family: var(--font-manrope), sans-serif;
+}
+
+/* Subtle paper grain texture */
+.paper-grain {
+  background-image: radial-gradient(rgba(43, 20, 22, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom scrollbar hidden for clean editorial look */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(110, 26, 30, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(110, 26, 30, 0.5);
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 48s linear infinite;
+}
+
+.animate-slow-spin-reverse {
+  animation: slow-spin 36s linear infinite reverse;
+}
+
+@keyframes leaf-sway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, 8px, 0) rotate(2.5deg) scale(1.02);
+  }
+}
+
+.animate-leaf-sway {
+  animation: leaf-sway 9s ease-in-out infinite;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
